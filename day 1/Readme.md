@@ -1,27 +1,62 @@
-# ---------------------------------------------------------
-# Reverse a string (list of characters) in-place
-# Using the Two-Pointer Technique
-#
-# Example:
-# Input : ["h", "e", "l", "l", "o"]
-# Output: ["o", "l", "l", "e", "h"]
-#
-# Time Complexity:  O(n)
-# Space Complexity: O(1)  (in-place modification)
-# ---------------------------------------------------------
+# 🗓️ Day 1 : Reverse a String (Two-Pointer Technique)
 
+This repository contains the solution to **Day 1 of my DSA Journey**, where I solved the classic **Reverse a String** problem using the **Two-Pointer Technique**.
+This approach is optimal and performs the reversal **in-place** with **O(1) extra memory**.
 
+---
+
+## 📌 Problem Statement
+
+Given an array of characters `s`, reverse the array **in-place**.
+
+### Example
+
+**Input:**
+
+```
+["h", "e", "l", "l", "o"]
+```
+
+**Output:**
+
+```
+["o", "l", "l", "e", "h"]
+```
+
+---
+
+## 🧠 Approach — Two Pointer Method
+
+We use:
+
+* **left pointer** → starts at the beginning
+* **right pointer** → starts at the end
+
+We swap characters until both pointers meet.
+
+### 🔍 Step-by-Step Explanation
+
+| Step | left          | right   | Action                                 |
+| ---- | ------------- | ------- | -------------------------------------- |
+| 1    | 0 → "h"       | 4 → "o" | Swap → "o l l e h"                     |
+| 2    | 1 → "e"       | 3 → "l" | Swap → "o l l e h" (same in this case) |
+| 3    | left >= right | Stop    |                                        |
+
+Pointers move inward after each swap:
+
+```
+left += 1  
+right -= 1
+```
+
+This ensures **O(n/2)** swaps → **O(n)** time complexity.
+
+---
+
+## 💻 Code Implementation (Python)
+
+```python
 def reverseString(s):
-    """
-    Reverses the list of characters 's' in place.
-
-    Parameters:
-        s (List[str]): The input list of characters.
-
-    Returns:
-        None: The function modifies the list in place.
-    """
-
     # Two pointers: one starts at the beginning, one at the end
     left, right = 0, len(s) - 1
 
@@ -34,11 +69,25 @@ def reverseString(s):
         left += 1
         right -= 1
 
-
-# -------------------------
-# Example usage:
-# -------------------------
-
+# Example
 s = ["h", "e", "l", "l", "o"]
-reverseString(s)      # Reverse the list in-place
-print(s)              # Output: ['o', 'l', 'l', 'e', 'h']
+reverseString(s)
+print(s)  # Output: ['o', 'l', 'l', 'e', 'h']
+```
+
+---
+
+## ⏱️ Complexity Analysis
+
+| Type      | Complexity                            |
+| --------- | ------------------------------------- |
+| **Time**  | O(n) — only one pass through the list |
+| **Space** | O(1) — in-place, no extra memory      |
+
+---
+
+## ✔️ Key Takeaways
+
+* Learned the **Two Pointer Technique**
+* Improved understanding of in-place algorithms
+* Strong DSA foundation for upcoming problems
